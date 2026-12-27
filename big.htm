@@ -1,14 +1,12 @@
 <!DOCTYPE html>
-<!DOCTYPE html><pre>
 <html lang="zh-Hant-TW">
 <head>
 <meta http-equiv="content-type" content="text/html;charset=utf-8" />	
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-<title>BIG LOTTO LUCKY</title>
+<title>LOTTO LUCKY</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   body {
     font-family: 'DM Sans', sans-serif;
     background: #0a0a12;
@@ -40,6 +38,7 @@
     display: flex;
     flex-direction: column;
     gap: 5px;
+	margin-top:20px
   }
 
   .balls-row {
@@ -66,17 +65,31 @@
   }
 
   .ball {
-    width:12px;
-    height:12px;
+    width:18px;
+    height:18px;
     border-radius:50%;
     position:relative;
     background: #0d3b8e;
   }
+  
+  .balls {
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    position:relative;
+    background: #d471f1;
+  }  
 
   .ball.powerball {
-    width:12px;
-    height:12px;
+    width:18px;
+    height:18px;
     background:#a7c2e0;
+  }
+  
+   .balls.powerballs {
+    width:18px;
+    height:18px;
+    background:#56de1e;
   }
 
   .ball-highlight { display: none; }
@@ -88,8 +101,21 @@
     align-items: center;
     justify-content: center;
     font-family: 'Bebas Neue', sans-serif;
-    font-size:10px;
-    color:#D58DAF;
+    font-size:14px;
+    color:#fff;
+    user-select: none;
+    letter-spacing: 0.02em;
+  }
+  
+   .ball-numbers {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size:14px;
+    color:#1633bf;
     user-select: none;
     letter-spacing: 0.02em;
   }
@@ -176,7 +202,10 @@
 </pre>
 </div>
 <script>
+  var count=0;
   const draws = [
+    { numbers: [5,15,17,23,34], powerballs: [15,17,23,34] },
+    { numbers: [5,15,17,25,34], powerballs: [15,17,25,34] },
   	{ numbers: [25,15,05,17,23,10], powerballs: [5] },
   	{ numbers: [15,05,25,17,34,23], powerballs: [6] },
   	{ numbers: [17,03,34,15,25,05], powerballs: [2] },	
@@ -193,18 +222,21 @@
     { numbers: [7,14,15,35,48,49], powerballs: [7,14] },
   ];
 
-  function makeBall(num, isPowerball) {
+  function makeBall(num, isPowerball ,count) {
     const wrapper = document.createElement('div');
     wrapper.className = 'ball-wrapper';
 
     const ball = document.createElement('div');
-    ball.className = isPowerball ? 'ball powerball' : 'ball';
+    if (count<5)
+		ball.className = isPowerball ? 'balls powerballs' : 'balls'
+	else
+		ball.className = isPowerball ? 'ball powerball' : 'ball';	
 
     const hl = document.createElement('div');
     hl.className = 'ball-highlight';
 
     const numEl = document.createElement('div');
-    numEl.className = 'ball-number';
+    numEl.className = count<5 ? 'ball-numbers' : 'ball-number' ;
     numEl.textContent = String(num).padStart(2, '0');
 
     ball.append(hl, numEl);
@@ -219,10 +251,11 @@
 
   const container = document.getElementById('all-rows');
   draws.forEach(draw => {
+	count++;
     const row = document.createElement('div');
     row.className = 'balls-row';
-    draw.numbers.forEach(n => row.appendChild(makeBall(n, false)));
-    draw.powerballs.forEach(p => row.appendChild(makeBall(p, true)));
+    draw.numbers.forEach(n => row.appendChild(makeBall(n, false,count)));
+    draw.powerballs.forEach(p => row.appendChild(makeBall(p, true,count)));
     container.appendChild(row);
   });
 
